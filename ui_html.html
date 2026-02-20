@@ -1,0 +1,2043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATME — Automation Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #FAF8F4;
+      --cream-2: #F3F0EA;
+      --cream-3: #E8E3D9;
+      --ink: #1C1A17;
+      --ink-2: #4A4640;
+      --ink-3: #9A9490;
+      --green: #2ECC71;
+      --green-light: #E8F8EE;
+      --blue: #3B82F6;
+      --blue-light: #EFF6FF;
+      --amber: #F59E0B;
+      --amber-light: #FFFBEB;
+      --rose: #F43F5E;
+      --rose-light: #FFF1F3;
+      --border: #E2DDD5;
+      --shadow: 0 1px 3px rgba(28,26,23,0.07), 0 4px 16px rgba(28,26,23,0.06);
+      --shadow-lg: 0 8px 40px rgba(28,26,23,0.12);
+      --radius: 16px;
+      --radius-sm: 10px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ────────────────────────────────────── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250,248,244,0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 80px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .logo-mark {
+      width: 34px;
+      height: 34px;
+      background: var(--ink);
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-family: 'Playfair Display', serif;
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: -0.5px;
+    }
+
+    .logo-text {
+      font-family: 'Playfair Display', serif;
+      font-weight: 800;
+      font-size: 19px;
+      letter-spacing: -0.5px;
+      color: var(--ink);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink-2);
+      font-size: 14px;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 50px;
+      transition: background .15s, color .15s;
+    }
+
+    .nav-links a:hover { background: var(--cream-2); color: var(--ink); }
+
+    .nav-cta {
+      background: var(--ink);
+      color: #fff !important;
+      padding: 8px 20px !important;
+      border-radius: 50px !important;
+      font-weight: 600 !important;
+      font-size: 13px !important;
+      transition: opacity .15s !important;
+    }
+
+    .nav-cta:hover { opacity: .85; background: var(--ink) !important; }
+
+    /* ── HERO ───────────────────────────────────── */
+    .hero {
+      padding: 100px 80px 80px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -200px;
+      right: -100px;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(46,204,113,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--green-light);
+      color: #16a34a;
+      border: 1px solid rgba(46,204,113,0.3);
+      border-radius: 50px;
+      padding: 5px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      margin-bottom: 24px;
+    }
+
+    .hero-badge::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      background: var(--green);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.8); }
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 62px;
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -2px;
+      color: var(--ink);
+      margin-bottom: 22px;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--ink-2);
+    }
+
+    .hero-sub {
+      font-size: 16.5px;
+      color: var(--ink-2);
+      line-height: 1.75;
+      margin-bottom: 40px;
+      max-width: 440px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--ink);
+      color: #fff;
+      padding: 15px 30px;
+      border-radius: 50px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(28,26,23,0.2); }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--ink);
+      padding: 14px 28px;
+      border-radius: 50px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1.5px solid var(--border);
+      cursor: pointer;
+      transition: border-color .15s, background .15s;
+    }
+
+    .btn-outline:hover { border-color: var(--ink); background: var(--cream-2); }
+
+    /* Hero visual */
+    .hero-visual {
+      background: var(--ink);
+      border-radius: 24px;
+      padding: 36px;
+      position: relative;
+      overflow: hidden;
+      min-height: 380px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .hero-visual::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(
+        0deg, transparent, transparent 39px, rgba(255,255,255,0.03) 39px, rgba(255,255,255,0.03) 40px
+      ),
+      repeating-linear-gradient(
+        90deg, transparent, transparent 39px, rgba(255,255,255,0.03) 39px, rgba(255,255,255,0.03) 40px
+      );
+    }
+
+    .pipeline-label {
+      color: rgba(255,255,255,0.4);
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+      position: relative;
+    }
+
+    .pipeline-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 0;
+      position: relative;
+    }
+
+    .step-track {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .step-dot {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .step-dot svg { width: 16px; height: 16px; }
+
+    .step-line {
+      width: 2px;
+      height: 28px;
+      background: rgba(255,255,255,0.08);
+      margin: 3px 0;
+    }
+
+    .step-info { padding-top: 6px; }
+
+    .step-phase {
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .step-name {
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+
+    /* ── STATS / ABOUT ──────────────────────────── */
+    section { padding: 80px; }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .section-label {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 40px;
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -1.2px;
+      color: var(--ink);
+      margin-bottom: 18px;
+    }
+
+    .section-body {
+      font-size: 15.5px;
+      color: var(--ink-2);
+      line-height: 1.75;
+      margin-bottom: 28px;
+    }
+
+    .tag-row { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .tag {
+      padding: 5px 14px;
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      font-size: 12px;
+      color: var(--ink-2);
+      background: var(--cream);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .stat-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 38px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -1.5px;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--ink-3);
+      line-height: 1.4;
+    }
+
+    /* ── AFUS SECTION ───────────────────────────── */
+    .afus-section {
+      background: var(--ink);
+      border-radius: 28px;
+      margin: 0 40px;
+      padding: 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .afus-section::before {
+      content: '';
+      position: absolute;
+      bottom: -100px;
+      right: -100px;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(59,130,246,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .afus-section .section-label { color: rgba(255,255,255,0.3); }
+    .afus-section .section-title { color: #fff; }
+
+    .afus-cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 48px;
+    }
+
+    .afus-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: var(--radius);
+      padding: 24px;
+      transition: background .2s, transform .2s;
+    }
+
+    .afus-card:hover { background: rgba(255,255,255,0.07); transform: translateY(-2px); }
+
+    .afus-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .afus-icon svg { width: 20px; height: 20px; }
+
+    .afus-num {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: rgba(255,255,255,0.18);
+      margin-bottom: 8px;
+    }
+
+    .afus-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    .afus-desc {
+      font-size: 13.5px;
+      color: rgba(255,255,255,0.45);
+      line-height: 1.6;
+    }
+
+    /* ── UPLOAD SECTION ─────────────────────────── */
+    .upload-section {
+      padding: 100px 80px;
+      background: linear-gradient(180deg, var(--cream) 0%, var(--cream-2) 100%);
+    }
+
+    .upload-header { text-align: center; margin-bottom: 60px; }
+
+    .upload-header .section-title { font-size: 46px; }
+
+    .upload-container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .upload-drop {
+      background: #fff;
+      border: 2px dashed var(--border);
+      border-radius: 24px;
+      padding: 64px 40px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color .2s, background .2s, transform .2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .upload-drop:hover, .upload-drop.drag-over {
+      border-color: var(--ink);
+      background: var(--cream);
+      transform: translateY(-2px);
+    }
+
+    .upload-drop.file-selected {
+      border-color: var(--green);
+      border-style: solid;
+      background: var(--green-light);
+    }
+
+    .upload-icon-wrap {
+      width: 72px;
+      height: 72px;
+      background: var(--cream-2);
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      transition: background .2s;
+    }
+
+    .upload-drop:hover .upload-icon-wrap { background: var(--cream-3); }
+    .upload-drop.file-selected .upload-icon-wrap { background: rgba(46,204,113,0.15); }
+
+    .upload-icon-wrap svg { width: 32px; height: 32px; color: var(--ink-3); }
+    .upload-drop.file-selected .upload-icon-wrap svg { color: #16a34a; }
+
+    .upload-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .upload-sub { font-size: 13.5px; color: var(--ink-3); }
+
+    .file-info {
+      display: none;
+      margin-top: 16px;
+    }
+
+    .file-info.visible { display: block; }
+
+    .file-name {
+      font-size: 15px;
+      font-weight: 600;
+      color: #16a34a;
+      margin-bottom: 3px;
+    }
+
+    .file-size { font-size: 13px; color: var(--ink-3); }
+
+    .file-types {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    .file-type {
+      background: var(--cream-2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 3px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-2);
+      letter-spacing: 0.5px;
+    }
+
+    .upload-analyze-btn {
+      width: 100%;
+      margin-top: 24px;
+      padding: 17px;
+      background: var(--ink);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      font-size: 16px;
+      font-weight: 600;
+      font-family: 'DM Sans', sans-serif;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: opacity .2s, transform .2s;
+    }
+
+    .upload-analyze-btn:hover { opacity: .88; transform: translateY(-1px); }
+    .upload-analyze-btn:disabled { opacity: .4; cursor: not-allowed; transform: none; }
+
+    .upload-note {
+      margin-top: 16px;
+      background: var(--cream-2);
+      border-radius: 12px;
+      padding: 14px 18px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .upload-note svg { width: 16px; height: 16px; color: var(--ink-3); flex-shrink: 0; margin-top: 2px; }
+
+    .upload-note p { font-size: 13px; color: var(--ink-2); line-height: 1.5; }
+
+    /* ── RESULTS ───────────────────────────────── */
+    .results-section {
+      display: none;
+      padding: 60px 80px 100px;
+    }
+
+    .results-section.visible { display: block; }
+
+    .results-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 40px;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .results-file-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--cream-2);
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      padding: 6px 16px;
+      font-size: 13px;
+      color: var(--ink-2);
+      margin-bottom: 12px;
+    }
+
+    .results-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      color: var(--ink);
+    }
+
+    .results-time {
+      background: rgba(28,26,23,0.06);
+      border-radius: 50px;
+      padding: 7px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      height: fit-content;
+    }
+
+    /* Decision banner */
+    .decision-banner {
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      margin-bottom: 32px;
+      border: 1px solid;
+    }
+
+    .decision-banner.auto {
+      background: var(--green-light);
+      border-color: rgba(46,204,113,0.35);
+    }
+
+    .decision-banner.manual {
+      background: var(--amber-light);
+      border-color: rgba(245,158,11,0.35);
+    }
+
+    .decision-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .decision-label {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+    }
+
+    .decision-label.auto { color: #15803d; }
+    .decision-label.manual { color: #b45309; }
+
+    .decision-chips {
+      display: flex;
+      gap: 8px;
+      margin-left: auto;
+      flex-wrap: wrap;
+    }
+
+    .decision-chip {
+      background: rgba(255,255,255,0.7);
+      border: 1px solid rgba(0,0,0,0.08);
+      border-radius: 50px;
+      padding: 3px 11px;
+      font-size: 11px;
+      color: var(--ink-2);
+    }
+
+    .decision-reasons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .decision-reason {
+      background: rgba(255,255,255,0.65);
+      border-radius: 50px;
+      padding: 4px 12px;
+      font-size: 11.5px;
+      color: var(--ink-2);
+    }
+
+    /* Score + components */
+    .score-grid {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 20px;
+      margin-bottom: 32px;
+    }
+
+    .score-gauge-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: var(--shadow);
+    }
+
+    .gauge-wrap { position: relative; width: 140px; height: 140px; margin-bottom: 14px; }
+
+    .gauge-wrap svg { position: absolute; top: 0; left: 0; transform: rotate(-225deg); }
+
+    .gauge-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gauge-score {
+      font-family: 'Playfair Display', serif;
+      font-size: 34px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      line-height: 1;
+    }
+
+    .gauge-denom { font-size: 12px; color: var(--ink-3); margin-top: 2px; }
+
+    .gauge-label-small {
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      margin-bottom: 4px;
+    }
+
+    .gauge-label-big {
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .components-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .comp-row {
+      margin-bottom: 18px;
+    }
+
+    .comp-row:last-child { margin-bottom: 0; }
+
+    .comp-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 7px;
+    }
+
+    .comp-name {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+      text-transform: capitalize;
+    }
+
+    .comp-score {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .comp-bar {
+      height: 7px;
+      background: var(--cream-2);
+      border-radius: 50px;
+      overflow: hidden;
+    }
+
+    .comp-fill {
+      height: 100%;
+      border-radius: 50px;
+      transition: width 1s cubic-bezier(0.16,1,0.3,1);
+    }
+
+    /* Tabs */
+    .tabs-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .tabs-nav {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .tabs-nav::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      padding: 14px 22px;
+      border: none;
+      background: transparent;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-3);
+      cursor: pointer;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+      transition: color .15s, border-color .15s;
+    }
+
+    .tab-btn.active {
+      color: var(--ink);
+      font-weight: 600;
+      border-bottom-color: var(--ink);
+    }
+
+    .tab-content { display: none; padding: 32px; }
+    .tab-content.active { display: block; }
+
+    /* Tab internals */
+    .tc-section-title {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      margin-bottom: 14px;
+    }
+
+    .phase-card {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 18px 20px;
+      margin-bottom: 14px;
+    }
+
+    .phase-card-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 8px;
+      text-transform: capitalize;
+    }
+
+    .phase-card-body {
+      font-size: 13.5px;
+      color: var(--ink-2);
+      line-height: 1.65;
+    }
+
+    .task-tile {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--cream);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+
+    .task-id {
+      background: var(--ink);
+      color: #fff;
+      border-radius: 6px;
+      padding: 3px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .task-name { font-size: 14px; font-weight: 600; color: var(--ink); }
+    .task-dep { font-size: 12px; color: var(--ink-3); }
+
+    .agent-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+
+    .agent-bar { width: 4px; height: 42px; border-radius: 4px; flex-shrink: 0; }
+    .agent-task-name { font-size: 14px; font-weight: 600; color: var(--ink); }
+    .agent-type { font-size: 12px; font-weight: 500; margin-top: 2px; }
+    .agent-task-id { font-size: 12px; color: var(--ink-3); margin-left: auto; }
+
+    .framework-banner {
+      background: var(--ink);
+      border-radius: var(--radius-sm);
+      padding: 28px;
+      margin-bottom: 20px;
+    }
+
+    .framework-banner-label {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 8px;
+    }
+
+    .framework-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 30px;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -0.5px;
+      margin-bottom: 4px;
+    }
+
+    .framework-alt { font-size: 13px; color: rgba(255,255,255,0.3); }
+
+    .key-factor {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .key-factor:last-child { border-bottom: none; }
+
+    .key-factor-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      flex-shrink: 0;
+      margin-top: 6px;
+    }
+
+    .key-factor-text { font-size: 14px; color: var(--ink); line-height: 1.5; }
+
+    /* ── WORKFLOW IMAGE ─────────────────────────────── */
+    .workflow-image-wrap {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 20px;
+      text-align: center;
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+
+    .workflow-image-wrap img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      box-shadow: 0 2px 12px rgba(28,26,23,0.1);
+      cursor: zoom-in;
+      transition: transform .25s;
+    }
+
+    .workflow-image-wrap img:hover { transform: scale(1.02); }
+
+    .workflow-image-wrap.loading {
+      min-height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-3);
+      font-size: 13px;
+      gap: 10px;
+    }
+
+    .workflow-image-wrap.unavailable {
+      border-style: dashed;
+      color: var(--ink-3);
+      font-size: 13px;
+      padding: 28px;
+    }
+
+    .workflow-dl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 14px;
+      padding: 8px 18px;
+      background: var(--ink);
+      color: #fff;
+      border-radius: 50px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: opacity .15s;
+    }
+
+    .workflow-dl-btn:hover { opacity: .82; }
+
+    /* Lightbox */
+    .lightbox-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.82);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      cursor: zoom-out;
+    }
+
+    .lightbox-overlay.open { display: flex; }
+
+    .lightbox-overlay img {
+      max-width: 92vw;
+      max-height: 92vh;
+      border-radius: 10px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+    }
+
+    .reasoning-box {
+      background: var(--cream);
+      border-radius: var(--radius-sm);
+      padding: 18px 20px;
+      font-size: 14px;
+      color: var(--ink);
+      line-height: 1.7;
+    }
+
+    .critical-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+
+    .critical-tag {
+      background: var(--rose-light);
+      border: 1px solid rgba(244,63,94,0.25);
+      border-radius: 50px;
+      padding: 5px 13px;
+      font-size: 12px;
+      color: var(--rose);
+    }
+
+    .manual-step {
+      display: flex;
+      gap: 14px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .manual-step:last-child { border-bottom: none; }
+
+    .manual-num {
+      width: 26px;
+      height: 26px;
+      background: var(--ink);
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .manual-text { font-size: 14px; color: var(--ink); line-height: 1.5; padding-top: 4px; }
+
+    .roadmap-item {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .roadmap-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--blue);
+      flex-shrink: 0;
+      margin-top: 7px;
+    }
+
+    .roadmap-text { font-size: 14px; color: var(--ink-2); line-height: 1.5; }
+
+    .escalation-box {
+      background: var(--amber-light);
+      border: 1px solid rgba(245,158,11,0.3);
+      border-radius: var(--radius-sm);
+      padding: 16px 20px;
+      font-size: 14px;
+      color: #78350f;
+      line-height: 1.6;
+      margin-top: 16px;
+    }
+
+    .raw-code {
+      background: var(--ink);
+      border-radius: var(--radius-sm);
+      padding: 20px;
+      font-family: 'Courier New', monospace;
+      font-size: 12px;
+      color: #94a3b8;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      word-break: break-all;
+      max-height: 420px;
+      overflow-y: auto;
+    }
+
+    .rejection-item {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .rejection-dot { width: 7px; height: 7px; background: var(--rose); border-radius: 50%; flex-shrink: 0; margin-top: 7px; }
+    .rejection-text { font-size: 14px; color: var(--ink); line-height: 1.5; }
+
+    /* ── HOW IT WORKS ───────────────────────────── */
+    .how-section { padding: 80px; }
+
+    .how-steps { margin-top: 56px; max-width: 700px; }
+
+    .how-step {
+      display: flex;
+      gap: 24px;
+      align-items: flex-start;
+    }
+
+    .how-track {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .how-icon {
+      width: 52px;
+      height: 52px;
+      background: var(--ink);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .how-icon svg { width: 22px; height: 22px; color: #fff; }
+
+    .how-connector {
+      width: 2px;
+      flex: 1;
+      min-height: 36px;
+      background: var(--border);
+      margin: 4px 0;
+    }
+
+    .how-body { padding-top: 12px; padding-bottom: 40px; }
+
+    .how-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 5px;
+    }
+
+    .how-desc { font-size: 14px; color: var(--ink-2); line-height: 1.6; }
+
+    /* ── FOOTER ─────────────────────────────────── */
+    footer {
+      padding: 32px 80px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-copy { font-size: 13px; color: var(--ink-3); }
+
+    .footer-links { display: flex; gap: 20px; }
+
+    .footer-links a {
+      font-size: 13px;
+      color: var(--ink-3);
+      text-decoration: none;
+      transition: color .15s;
+    }
+
+    .footer-links a:hover { color: var(--ink); }
+
+    /* ── LOADING ─────────────────────────────────── */
+    .loading-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(250,248,244,0.92);
+      backdrop-filter: blur(10px);
+      z-index: 200;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+    }
+
+    .loading-overlay.visible { display: flex; }
+
+    .loading-spinner {
+      width: 52px;
+      height: 52px;
+      border: 3px solid var(--border);
+      border-top-color: var(--ink);
+      border-radius: 50%;
+      animation: spin 0.9s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .loading-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .loading-sub { font-size: 13.5px; color: var(--ink-3); }
+
+    /* ── PHASE PROGRESS ─────────────────────────── */
+    .loading-phases {
+      display: flex;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .loading-phase-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--border);
+      transition: background 0.4s;
+    }
+
+    .loading-phase-dot.active { background: var(--ink); }
+    .loading-phase-dot.done { background: var(--green); }
+
+    /* ── RESPONSIVE ─────────────────────────────── */
+    @media (max-width: 1000px) {
+      nav { padding: 0 24px; }
+      .hero { padding: 60px 24px; grid-template-columns: 1fr; gap: 40px; }
+      section { padding: 60px 24px; }
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+      .afus-section { margin: 0 16px; padding: 48px 24px; }
+      .afus-cards { grid-template-columns: 1fr 1fr; }
+      .upload-section { padding: 60px 24px; }
+      .results-section { padding: 40px 24px 60px; }
+      .score-grid { grid-template-columns: 1fr; }
+      .how-section { padding: 60px 24px; }
+      footer { padding: 28px 24px; }
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 40px; }
+      .afus-cards { grid-template-columns: 1fr; }
+      .section-title { font-size: 32px; }
+      .nav-links { display: none; }
+    }
+
+    /* ── ENTRY ANIMATION ─────────────────────────── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(24px);
+      animation: fadeUp 0.6s ease forwards;
+    }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.2s; }
+    .delay-3 { animation-delay: 0.3s; }
+    .delay-4 { animation-delay: 0.4s; }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="#hero">
+      <div class="logo-mark">A</div>
+      <span class="logo-text">ATME</span>
+    </a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#afus">AFUS</a>
+      <a href="#pipeline">Pipeline</a>
+      <a href="#upload" class="nav-cta">Analyze Workflow</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div>
+      <div class="hero-badge fade-up">AI-Powered Workflow Analysis</div>
+      <h1 class="fade-up delay-1">Decide Smarter.<br><em>Automate Better.</em></h1>
+      <p class="hero-sub fade-up delay-2">Upload your workflow document and ATME will analyze it across Autonomy, Feasibility, Utility, and Safety dimensions — then recommend the right automation framework.</p>
+      <div class="hero-actions fade-up delay-3">
+        <a href="#upload" class="btn-primary">
+          <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a2 2 0 002 2h12a2 2 0 002-2v-1M12 12V4m0 0L8 8m4-4l4 4"/></svg>
+          Analyze Workflow
+        </a>
+        <a href="#pipeline" class="btn-outline">How It Works</a>
+      </div>
+    </div>
+    <div class="hero-visual fade-up delay-4">
+      <div class="pipeline-label">ATME Pipeline</div>
+      <div id="pipeline-steps"></div>
+    </div>
+  </section>
+
+  <!-- ABOUT / STATS -->
+  <section id="about">
+    <div class="about-grid">
+      <div>
+        <div class="section-label">About ATME</div>
+        <h2 class="section-title">Data-driven automation decisions</h2>
+        <p class="section-body">At ATME, we believe automation decisions should be driven by data, not guesswork. Our AI pipeline evaluates your workflow across four critical dimensions to determine the right path forward — saving time, reducing risk, and delivering real ROI.</p>
+        <div class="tag-row">
+          <span class="tag">AI-Powered</span>
+          <span class="tag">Multi-Phase Analysis</span>
+          <span class="tag">Domain-Aware</span>
+          <span class="tag">Framework Recommendations</span>
+        </div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value">4</div>
+          <div class="stat-label">AFUS Dimensions<br>Analyzed</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">5</div>
+          <div class="stat-label">Pipeline<br>Phases</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">98%</div>
+          <div class="stat-label">Analysis<br>Accuracy</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">6+</div>
+          <div class="stat-label">Domains<br>Supported</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AFUS DIMENSIONS -->
+  <div id="afus" style="padding: 0 0 80px;">
+    <div class="afus-section">
+      <div class="section-label">AFUS Dimensions</div>
+      <h2 class="section-title">Four pillars of<br>automation intelligence</h2>
+      <div class="afus-cards">
+        <div class="afus-card">
+          <div class="afus-icon" style="background:rgba(46,204,113,0.14);">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="#2ECC71" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+          </div>
+          <div class="afus-num">01</div>
+          <div class="afus-title">Autonomy</div>
+          <div class="afus-desc">Measures the degree of human intervention required at each decision point in your workflow.</div>
+        </div>
+        <div class="afus-card">
+          <div class="afus-icon" style="background:rgba(59,130,246,0.14);">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="#3B82F6" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          </div>
+          <div class="afus-num">02</div>
+          <div class="afus-title">Feasibility</div>
+          <div class="afus-desc">Evaluates technical requirements, tooling availability, and integration complexity for automation.</div>
+        </div>
+        <div class="afus-card">
+          <div class="afus-icon" style="background:rgba(245,158,11,0.14);">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="#F59E0B" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+          </div>
+          <div class="afus-num">03</div>
+          <div class="afus-title">Utility</div>
+          <div class="afus-desc">Quantifies time and cost savings, ROI potential, and business value generated from automation.</div>
+        </div>
+        <div class="afus-card">
+          <div class="afus-icon" style="background:rgba(244,63,94,0.14);">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="#F43F5E" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+          </div>
+          <div class="afus-num">04</div>
+          <div class="afus-title">Safety</div>
+          <div class="afus-desc">Assesses compliance gaps, data controls, risk exposure, and rollback readiness for safe deployment.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- UPLOAD SECTION -->
+  <div class="upload-section" id="upload">
+    <div class="upload-header">
+      <div class="section-label">Workflow Analyzer</div>
+      <h2 class="section-title" style="font-size:46px;">Upload Your Workflow</h2>
+      <p style="font-size:15.5px;color:var(--ink-2);max-width:520px;margin:12px auto 0;line-height:1.7;">Drop your workflow document and ATME will run a full 5-phase analysis across AFUS dimensions and recommend the best automation framework.</p>
+    </div>
+    <div class="upload-container">
+      <div class="upload-drop" id="drop-zone" onclick="document.getElementById('file-input').click()">
+        <div class="upload-icon-wrap">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7"><path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+        </div>
+        <div class="upload-title" id="drop-title">Click to select file, or drag &amp; drop</div>
+        <p class="upload-sub" id="drop-sub">PDF, DOCX, TXT, MD, PNG, JPG, JPEG up to 100 MB</p>
+        <div class="file-info" id="file-info">
+          <div class="file-name" id="file-name-display"></div>
+          <div class="file-size" id="file-size-display"></div>
+        </div>
+        <div class="file-types">
+          <span class="file-type">PDF</span>
+          <span class="file-type">DOCX</span>
+          <span class="file-type">TXT</span>
+          <span class="file-type">MD</span>
+          <span class="file-type">PNG</span>
+          <span class="file-type">JPG</span>
+        </div>
+      </div>
+      <input type="file" id="file-input" style="display:none" accept=".pdf,.docx,.txt,.md,.png,.jpg,.jpeg" />
+
+      <div id="error-box" style="display:none;margin-top:14px;background:var(--rose-light);border:1px solid rgba(244,63,94,0.3);border-radius:12px;padding:14px 18px;font-size:14px;color:var(--rose);align-items:center;gap:10px;">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width:18px;height:18px;flex-shrink:0;"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <span id="error-text"></span>
+      </div>
+
+      <button class="upload-analyze-btn" id="analyze-btn" disabled onclick="runAnalysis()">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width:18px;height:18px;"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+        Run ATME Pipeline
+      </button>
+
+      <div class="upload-note">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <p>Pipeline may take 30–120 seconds. Phase 2 uses parallel LLM extraction; Phases 3 &amp; 4 run sequentially with rate-limit cooldowns.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULTS SECTION -->
+  <div class="results-section" id="results-section">
+    <div class="results-header">
+      <div>
+        <div class="results-file-badge">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          <span id="result-filename">document.pdf</span>
+        </div>
+        <div class="results-title">Analysis Results</div>
+      </div>
+      <div class="results-time" id="result-time" style="display:none;"></div>
+    </div>
+
+    <!-- Decision Banner -->
+    <div class="decision-banner" id="decision-banner">
+      <div class="decision-top">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width:20px;height:20px;" id="decision-icon"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <span class="decision-label" id="decision-label">AUTOMATION APPROVED</span>
+        <div class="decision-chips">
+          <span class="decision-chip" id="decision-domain">General Domain</span>
+          <span class="decision-chip" id="decision-threshold">Threshold: 4.0</span>
+        </div>
+      </div>
+      <div class="decision-reasons" id="decision-reasons"></div>
+    </div>
+
+    <!-- Score + Components -->
+    <div class="score-grid">
+      <div class="score-gauge-card">
+        <div class="gauge-wrap">
+          <svg width="140" height="140" viewBox="0 0 140 140">
+            <circle cx="70" cy="70" r="56" fill="none" stroke="#EEEADE" stroke-width="11" stroke-dasharray="263.9" stroke-dashoffset="0" stroke-linecap="round"/>
+            <circle cx="70" cy="70" r="56" fill="none" stroke="#2ECC71" stroke-width="11" stroke-dasharray="263.9" id="gauge-arc" stroke-dashoffset="263.9" stroke-linecap="round" style="transition:stroke-dashoffset 1.2s cubic-bezier(0.16,1,0.3,1);"/>
+          </svg>
+          <div class="gauge-center">
+            <div class="gauge-score" id="gauge-score" style="color:var(--green);">—</div>
+            <div class="gauge-denom">/10</div>
+          </div>
+        </div>
+        <div class="gauge-label-small">AFUS Score</div>
+        <div class="gauge-label-big" id="gauge-label" style="color:var(--green);">—</div>
+      </div>
+      <div class="components-card" id="components-card"></div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs-card">
+      <div class="tabs-nav" id="tabs-nav"></div>
+      <div id="tabs-body"></div>
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <section class="how-section" id="pipeline">
+    <div class="section-label">How It Works</div>
+    <h2 class="section-title">Five phases from upload<br>to recommendation</h2>
+    <div class="how-steps" id="how-steps"></div>
+    <div style="margin-top:56px;">
+      <a href="#upload" class="btn-primary">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" style="width:18px;height:18px;"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a2 2 0 002 2h12a2 2 0 002-2v-1M12 12V4m0 0L8 8m4-4l4 4"/></svg>
+        Start Your Analysis
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div class="logo-mark" style="width:28px;height:28px;font-size:12px;border-radius:7px;">A</div>
+      <span style="font-family:'Playfair Display',serif;font-weight:800;font-size:17px;color:var(--ink);">ATME</span>
+    </div>
+    <div class="footer-copy">© 2025 ATME — Automation Intelligence</div>
+    <div class="footer-links">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">Contact</a>
+    </div>
+  </footer>
+
+  <!-- LOADING OVERLAY -->
+  <div class="loading-overlay" id="loading-overlay">
+    <div class="loading-spinner"></div>
+    <div class="loading-text">Running ATME Pipeline</div>
+    <div class="loading-sub" id="loading-phase-label">Analyzing your workflow across 5 phases…</div>
+    <div class="loading-phases">
+      <div class="loading-phase-dot" id="dot-1"></div>
+      <div class="loading-phase-dot" id="dot-2"></div>
+      <div class="loading-phase-dot" id="dot-3"></div>
+      <div class="loading-phase-dot" id="dot-4"></div>
+      <div class="loading-phase-dot" id="dot-5"></div>
+    </div>
+  </div>
+
+  <script>
+    // ── API CONFIG ────────────────────────────────────────
+    // If opened via Flask (http://), use the same origin.
+    // If opened as a local file (file://), fall back to localhost:8000.
+    const API_BASE = (window.location.protocol === 'file:')
+      ? 'http://localhost:8000'
+      : window.location.origin;
+    const PIPELINE_URL = `${API_BASE}/run-pipeline`;
+
+    // ── PIPELINE HERO VISUAL ──────────────────────────────
+    const pipelineSteps = [
+      { phase: 'Phase 1', name: 'AFUS Analysis', color: '#2ECC71' },
+      { phase: 'Phase 2', name: 'Intelligence Extraction', color: '#3B82F6' },
+      { phase: 'Phase 3/4', name: 'Agent Mapping & Workflow', color: '#F59E0B' },
+      { phase: 'Phase 5', name: 'Framework Selection', color: '#F43F5E' },
+    ];
+
+    const heroEl = document.getElementById('pipeline-steps');
+    pipelineSteps.forEach((s, i) => {
+      heroEl.innerHTML += `
+        <div class="pipeline-step">
+          <div class="step-track">
+            <div class="step-dot" style="background:${s.color}20;border:1.5px solid ${s.color};">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="${s.color}"><circle cx="12" cy="12" r="4"/></svg>
+            </div>
+            ${i < pipelineSteps.length - 1 ? '<div class="step-line"></div>' : ''}
+          </div>
+          <div class="step-info">
+            <div class="step-phase" style="color:${s.color};">${s.phase}</div>
+            <div class="step-name">${s.name}</div>
+            ${i < pipelineSteps.length - 1 ? '<div style="height:20px;"></div>' : ''}
+          </div>
+        </div>`;
+    });
+
+    // ── HOW IT WORKS ─────────────────────────────────────
+    const howSteps = [
+      { title: 'Upload Document', desc: 'PDF, DOCX, TXT, MD, or image file of your workflow', icon: 'M4 16v1a2 2 0 002 2h12a2 2 0 002-2v-1M12 12V4m0 0L8 8m4-4l4 4' },
+      { title: 'Phase 1 — AFUS Score', desc: 'NLP + LLM analysis gives each dimension a score out of 10', icon: 'M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z' },
+      { title: 'Phase 2 — Intelligence', desc: 'Parallel extraction builds a rich intelligence report on your workflow', icon: 'M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z' },
+      { title: 'Phase 3/4 — Agent Design', desc: 'Task decomposition maps the right agents to each workflow step', icon: 'M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01' },
+      { title: 'Phase 5 — Framework', desc: 'A final recommendation with reasoning for your automation stack', icon: 'M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z' },
+    ];
+
+    const howEl = document.getElementById('how-steps');
+    howSteps.forEach((s, i) => {
+      howEl.innerHTML += `
+        <div class="how-step">
+          <div class="how-track">
+            <div class="how-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="${s.icon}"/></svg>
+            </div>
+            ${i < howSteps.length - 1 ? '<div class="how-connector"></div>' : ''}
+          </div>
+          <div class="how-body">
+            <div class="how-title">${s.title}</div>
+            <div class="how-desc">${s.desc}</div>
+          </div>
+        </div>`;
+    });
+
+    // ── FILE UPLOAD ─────────────────────────────────────
+    let selectedFile = null;
+    const fileInput = document.getElementById('file-input');
+    const dropZone = document.getElementById('drop-zone');
+    const analyzeBtn = document.getElementById('analyze-btn');
+
+    fileInput.addEventListener('change', (e) => { if (e.target.files[0]) setFile(e.target.files[0]); });
+
+    dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('drag-over'); });
+    dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag-over'));
+    dropZone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropZone.classList.remove('drag-over');
+      if (e.dataTransfer.files[0]) setFile(e.dataTransfer.files[0]);
+    });
+
+    function setFile(f) {
+      selectedFile = f;
+      dropZone.classList.add('file-selected');
+      document.getElementById('drop-title').textContent = 'File selected — click to change';
+      document.getElementById('drop-sub').style.display = 'none';
+      const fi = document.getElementById('file-info');
+      fi.classList.add('visible');
+      document.getElementById('file-name-display').textContent = f.name;
+      document.getElementById('file-size-display').textContent = formatSize(f.size);
+      analyzeBtn.disabled = false;
+    }
+
+    function formatSize(b) {
+      if (b < 1024) return b + ' B';
+      if (b < 1024*1024) return (b/1024).toFixed(1) + ' KB';
+      return (b/(1024*1024)).toFixed(1) + ' MB';
+    }
+
+    function showError(msg) {
+      const box = document.getElementById('error-box');
+      document.getElementById('error-text').textContent = msg;
+      box.style.display = 'flex';
+    }
+
+    function hideError() { document.getElementById('error-box').style.display = 'none'; }
+
+    // ── LOADING PHASE ANIMATION ─────────────────────────
+    const phaseLabels = [
+      'Phase 1: AFUS Analysis…',
+      'Phase 2: Intelligence Extraction…',
+      'Phase 3: Agent Mapping…',
+      'Phase 4: Workflow Design…',
+      'Phase 5: Framework Selection…',
+    ];
+    let phaseInterval = null;
+    let currentPhase = 0;
+
+    function startPhaseAnimation() {
+      currentPhase = 0;
+      for (let i = 1; i <= 5; i++) {
+        const dot = document.getElementById(`dot-${i}`);
+        if (dot) { dot.className = 'loading-phase-dot'; }
+      }
+      document.getElementById('loading-phase-label').textContent = phaseLabels[0];
+      document.getElementById('dot-1').classList.add('active');
+
+      phaseInterval = setInterval(() => {
+        const dot = document.getElementById(`dot-${currentPhase + 1}`);
+        if (dot) dot.classList.replace('active', 'done');
+        currentPhase++;
+        if (currentPhase >= 5) { clearInterval(phaseInterval); return; }
+        document.getElementById('loading-phase-label').textContent = phaseLabels[currentPhase];
+        const nextDot = document.getElementById(`dot-${currentPhase + 1}`);
+        if (nextDot) nextDot.classList.add('active');
+      }, 18000); // ~18s per phase (rough average)
+    }
+
+    function stopPhaseAnimation() {
+      clearInterval(phaseInterval);
+      for (let i = 1; i <= 5; i++) {
+        const dot = document.getElementById(`dot-${i}`);
+        if (dot) dot.classList.add('done');
+      }
+    }
+
+    // ── MAIN ANALYSIS CALL ─────────────────────────────
+    async function runAnalysis() {
+      if (!selectedFile) { showError('Please select a file first.'); return; }
+      hideError();
+      document.getElementById('loading-overlay').classList.add('visible');
+      startPhaseAnimation();
+
+      try {
+        const formData = new FormData();
+        formData.append('file', selectedFile);
+
+        const res = await fetch(PIPELINE_URL, {
+          method: 'POST',
+          body: formData,
+        });
+
+        const data = await res.json();
+        stopPhaseAnimation();
+        document.getElementById('loading-overlay').classList.remove('visible');
+
+        if (res.ok) {
+          renderResults(data);
+          document.getElementById('results-section').scrollIntoView({ behavior: 'smooth' });
+        } else if (res.status === 429 || data.retry_after) {
+          // Groq daily quota exhausted — show clear message with retry time
+          const retryMsg = data.retry_after ? ` Quota resets in ${data.retry_after}.` : '';
+          showError(
+            `⚠️ Groq daily token quota exhausted.${retryMsg} ` +
+            `Please wait for the quota to reset or upgrade to Groq Dev Tier at console.groq.com/settings/billing`
+          );
+        } else {
+          throw new Error(data.detail || data.error || `Server error ${res.status}`);
+        }
+      } catch (e) {
+        stopPhaseAnimation();
+        document.getElementById('loading-overlay').classList.remove('visible');
+        if (e.message && e.message.includes('fetch')) {
+          showError('Connection failed. Make sure the ATME server is running on localhost:8000.');
+        } else {
+          showError(e.message || 'An unexpected error occurred. Check the server logs.');
+        }
+      }
+    }
+
+    // ── RENDER RESULTS ────────────────────────────────────
+    function renderResults(data) {
+      document.getElementById('results-section').classList.add('visible');
+
+      // Header
+      document.getElementById('result-filename').textContent = data.metadata?.filename ?? 'Unknown';
+      const timeEl = document.getElementById('result-time');
+      if (data.processing_seconds) {
+        timeEl.textContent = `${data.processing_seconds}s`;
+        timeEl.style.display = '';
+      }
+
+      // Decision banner
+      const isAuto = (data.governance?.decision ?? 'MANUAL').toUpperCase() === 'AUTOMATION';
+      const banner = document.getElementById('decision-banner');
+      banner.className = 'decision-banner ' + (isAuto ? 'auto' : 'manual');
+      const icon = document.getElementById('decision-icon');
+      icon.style.color = isAuto ? '#16a34a' : '#d97706';
+      icon.querySelector('path').setAttribute('d', isAuto
+        ? 'M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z'
+        : 'M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z');
+      const decisionLabel = document.getElementById('decision-label');
+      decisionLabel.textContent = isAuto ? 'AUTOMATION APPROVED' : 'MANUAL REVIEW REQUIRED';
+      decisionLabel.className = 'decision-label ' + (isAuto ? 'auto' : 'manual');
+      document.getElementById('decision-domain').textContent = (data.governance?.domain ?? 'general').toUpperCase() + ' DOMAIN';
+      document.getElementById('decision-threshold').textContent = 'Threshold: ' + (data.governance?.applied_threshold ?? 4.0);
+      const reasons = document.getElementById('decision-reasons');
+      reasons.innerHTML = '';
+      (data.governance?.reasons ?? []).forEach(r => {
+        reasons.innerHTML += `<span class="decision-reason">${r}</span>`;
+      });
+
+      // Gauge
+      const score = (data.afus_score ?? 0);
+      const gaugeColor = score >= 7 ? '#2ECC71' : score >= 5 ? '#F59E0B' : '#F43F5E';
+      const gaugeLabel = score >= 7 ? 'Automation Ready' : score >= 5 ? 'Borderline' : 'Manual Advised';
+      document.getElementById('gauge-score').textContent = score.toFixed(1);
+      document.getElementById('gauge-score').style.color = gaugeColor;
+      document.getElementById('gauge-label').textContent = gaugeLabel;
+      document.getElementById('gauge-label').style.color = gaugeColor;
+      const arc = document.getElementById('gauge-arc');
+      arc.style.stroke = gaugeColor;
+      setTimeout(() => { arc.style.strokeDashoffset = 263.9 * (1 - score / 10); }, 200);
+
+      // Components
+      const compColors = { autonomy: '#2ECC71', feasibility: '#3B82F6', utility: '#F59E0B', safety: '#F43F5E' };
+      const compCard = document.getElementById('components-card');
+      const comps = data.components ?? {};
+      compCard.innerHTML = '<div style="font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin-bottom:20px;">Component Scores</div>';
+      Object.entries(comps).forEach(([k, v]) => {
+        const s = (v.score ?? 0);
+        const c = compColors[k] || '#1C1A17';
+        compCard.innerHTML += `
+          <div class="comp-row">
+            <div class="comp-top">
+              <span class="comp-name">${k}</span>
+              <span class="comp-score">${s.toFixed(1)}<span style="font-size:11px;color:var(--ink-3);font-weight:400;">/10</span></span>
+            </div>
+            <div class="comp-bar"><div class="comp-fill" style="width:0%;background:${c};" data-pct="${s*10}"></div></div>
+          </div>`;
+      });
+      setTimeout(() => {
+        document.querySelectorAll('.comp-fill').forEach(el => {
+          el.style.width = el.dataset.pct + '%';
+        });
+      }, 300);
+
+      // Tabs
+      const isManual = !isAuto;
+      const tabs = isManual
+        ? [{ id: 'manual', label: 'Manual Guidance' }, { id: 'raw', label: 'Raw Data' }]
+        : [
+            { id: 'intelligence', label: 'Intelligence' },
+            { id: 'tasks', label: 'Task Graph' },
+            { id: 'agents', label: 'Agent Design' },
+            { id: 'workflow', label: 'Workflow' },
+            { id: 'framework', label: 'Framework' },
+            { id: 'raw', label: 'Raw Data' },
+          ];
+
+      const tabsNav = document.getElementById('tabs-nav');
+      const tabsBody = document.getElementById('tabs-body');
+      tabsNav.innerHTML = '';
+      tabsBody.innerHTML = '';
+
+      tabs.forEach((t, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'tab-btn' + (i === 0 ? ' active' : '');
+        btn.textContent = t.label;
+        btn.onclick = () => {
+          tabsNav.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+          tabsBody.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+          btn.classList.add('active');
+          document.getElementById('tc-' + t.id).classList.add('active');
+        };
+        tabsNav.appendChild(btn);
+
+        const content = document.createElement('div');
+        content.className = 'tab-content' + (i === 0 ? ' active' : '');
+        content.id = 'tc-' + t.id;
+        content.innerHTML = renderTab(t.id, data);
+        tabsBody.appendChild(content);
+      });
+    }
+
+    function renderTab(id, data) {
+      switch(id) {
+        case 'intelligence': return renderIntelligence(data);
+        case 'tasks': return renderTasks(data);
+        case 'agents': return renderAgents(data);
+        case 'workflow': return renderWorkflow(data);
+        case 'framework': return renderFramework(data);
+        case 'manual': return renderManual(data);
+        case 'raw': return renderRaw(data);
+        default: return '';
+      }
+    }
+
+    function renderIntelligence(data) {
+      const intel = data.phase2_intelligence?.intelligence ?? {};
+      let html = '';
+      Object.entries(intel).forEach(([k, v]) => {
+        const title = k.replace(/_/g,' ').replace(/\b\w/g, c => c.toUpperCase());
+        html += `<div class="phase-card"><div class="phase-card-title">${title}</div><div class="phase-card-body">${v}</div></div>`;
+      });
+      return html || '<p style="color:var(--ink-3);font-size:14px;">No intelligence data available.</p>';
+    }
+
+    function renderTasks(data) {
+      const td = data.task_decomposition ?? {};
+      const critical = td.critical_path ?? [];
+      const tasks = td.tasks ?? [];
+      let html = '';
+      if (critical.length) {
+        html += `<div class="tc-section-title">Critical Path</div><div class="critical-tags">`;
+        critical.forEach(t => { html += `<span class="critical-tag">${t}</span>`; });
+        html += `</div>`;
+      }
+      html += `<div class="tc-section-title" style="margin-top:8px;">All Tasks</div>`;
+      tasks.forEach(t => {
+        const deps = (t.depends_on ?? []).join(', ');
+        html += `<div class="task-tile">
+          <span class="task-id">${t.task_id}</span>
+          <div>
+            <div class="task-name">${t.name}</div>
+            ${deps ? `<div class="task-dep">Depends on: ${deps}</div>` : ''}
+          </div>
+        </div>`;
+      });
+      return html;
+    }
+
+    const agentColors = { PlannerAgent: '#3B82F6', CriticAgent: '#F59E0B', HumanAgent: '#F43F5E', ExecutorAgent: '#2ECC71' };
+
+    function renderAgents(data) {
+      const assignments = data.agent_assignments?.assignments ?? [];
+      let html = `<div class="tc-section-title">Agent Assignments (${assignments.length} tasks)</div>`;
+      assignments.forEach(a => {
+        const c = agentColors[a.agent] || '#2ECC71';
+        html += `<div class="agent-row">
+          <div class="agent-bar" style="background:${c};"></div>
+          <div style="flex:1;">
+            <div class="agent-task-name">${a.task_name}</div>
+            <div class="agent-type" style="color:${c};">${a.agent}</div>
+          </div>
+          <span class="agent-task-id">${a.task_id}</span>
+        </div>`;
+      });
+      return html;
+    }
+
+    function renderWorkflow(data) {
+      const explanation = data.phase34_agents_workflow?.phase4?.workflow_explanation ?? 'No workflow explanation available.';
+      const imgUrl      = data.workflow_image_url;
+
+      let imgHtml = '';
+
+      if (imgUrl) {
+        // Image available — show with lightbox + download
+        imgHtml = `
+          <div class="tc-section-title">Agent Workflow Diagram</div>
+          <div class="workflow-image-wrap">
+            <img src="${imgUrl}" alt="Agent Workflow Diagram"
+                 onclick="openLightbox('${imgUrl}')"
+                 onerror="this.closest('.workflow-image-wrap').className='workflow-image-wrap unavailable';
+                          this.closest('.workflow-image-wrap').innerHTML='<span>⚠️ Diagram could not be loaded</span>';" />
+            <br/>
+            <a class="workflow-dl-btn" href="${imgUrl}" download="workflow_diagram.png">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                   stroke="currentColor" stroke-width="2" style="width:14px;height:14px;">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M4 16v1a2 2 0 002 2h12a2 2 0 002-2v-1M12 12V4m0 0L8 8m4-4l4 4"/>
+              </svg>
+              Download PNG
+            </a>
+          </div>`;
+      } else {
+        // Graphviz not installed or data missing
+        imgHtml = `
+          <div class="tc-section-title">Agent Workflow Diagram</div>
+          <div class="workflow-image-wrap unavailable">
+            <span>⚠️ Diagram unavailable — install Graphviz (<code>pip install graphviz</code>
+            and <a href="https://graphviz.org/download/" target="_blank" style="color:var(--blue);">
+            system binaries</a>) to enable visual diagrams.</span>
+          </div>`;
+      }
+
+      return imgHtml + `
+        <div class="tc-section-title" style="margin-top:8px;">Workflow Explanation</div>
+        <div class="reasoning-box">${explanation}</div>`;
+    }
+
+    // ── Lightbox ─────────────────────────────────────────
+    function openLightbox(src) {
+      const lb = document.getElementById('lightbox-overlay');
+      document.getElementById('lightbox-img').src = src;
+      lb.classList.add('open');
+    }
+
+    function renderFramework(data) {
+      const p5 = data.phase5_framework?.output ?? {};
+      const fw = p5.recommended_framework ?? 'N/A';
+      const alt = p5.alternative_framework ?? '';
+      const reason = p5.reason ?? '';
+      const factors = p5.key_factors ?? [];
+      const notes = p5.implementation_notes ?? '';
+      let html = `<div class="framework-banner">
+        <div class="framework-banner-label">Recommended Framework</div>
+        <div class="framework-name">${fw}</div>
+        ${alt ? `<div class="framework-alt">Alternative: ${alt}</div>` : ''}
+      </div>`;
+      if (reason) {
+        html += `<div class="tc-section-title">Reasoning</div><div class="reasoning-box" style="margin-bottom:20px;">${reason}</div>`;
+      }
+      if (factors.length) {
+        html += `<div class="tc-section-title">Key Factors</div>`;
+        factors.forEach(f => { html += `<div class="key-factor"><div class="key-factor-dot"></div><div class="key-factor-text">${f}</div></div>`; });
+        html += '<div style="height:16px;"></div>';
+      }
+      if (notes) {
+        html += `<div class="tc-section-title" style="margin-top:8px;">Implementation Notes</div>
+          <div class="reasoning-box" style="color:var(--ink-2);">${notes}</div>`;
+      }
+      return html;
+    }
+
+    function renderManual(data) {
+      const rec = data.manual_recommendations ?? {};
+      const steps = rec.recommended_manual_steps ?? [];
+      const roadmap = rec.improvement_roadmap ?? [];
+      const reasons = rec.rejection_reasons ?? [];
+      let html = '';
+      if (reasons.length) {
+        html += `<div class="tc-section-title">Why Not Automated?</div>`;
+        reasons.forEach(r => { html += `<div class="rejection-item"><div class="rejection-dot"></div><div class="rejection-text">${r}</div></div>`; });
+        html += '<div style="height:20px;"></div>';
+      }
+      html += `<div class="tc-section-title">Recommended Manual Steps</div>`;
+      steps.forEach((s, i) => {
+        html += `<div class="manual-step"><div class="manual-num">${i+1}</div><div class="manual-text">${s}</div></div>`;
+      });
+      html += `<div style="height:20px;"></div><div class="tc-section-title">Improvement Roadmap</div>`;
+      roadmap.forEach(r => { html += `<div class="roadmap-item"><div class="roadmap-dot"></div><div class="roadmap-text">${r}</div></div>`; });
+      if (rec.escalation_advice) {
+        html += `<div class="tc-section-title" style="margin-top:20px;">Escalation Advice</div>
+          <div class="escalation-box">${rec.escalation_advice}</div>`;
+      }
+      return html;
+    }
+
+    function renderRaw(data) {
+      return `<div class="tc-section-title">Raw JSON Output</div>
+        <div class="raw-code">${JSON.stringify(data, null, 2).replace(/</g,'&lt;').replace(/>/g,'&gt;')}</div>`;
+    }
+  </script>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox-overlay" id="lightbox-overlay" onclick="this.classList.remove('open')">
+    <img id="lightbox-img" src="" alt="Workflow diagram fullscreen" />
+  </div>
+
+</body>
+</html>
